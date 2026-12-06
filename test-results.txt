@@ -1,0 +1,38 @@
+=== CPU: sample data ===
+[PASS] SJF sample  ->  P1 [0-8], P2 [8-12], P4 [12-17], P3 [17-26] | TAT 14.25 WT 7.75 RT 7.75 | Util 100.00% Thr 0.1538 | CS 3
+[PASS] SRTF sample (doc 2.1.4)  ->  P1 [0-1], P2 [1-2], P3 [2-4], P4 [4-5], P6 [5-7], P2 [7-10], P5 [10-13], P1 [13-20] | TAT 7.33 WT 4.00 RT 1.17 | Util 100.00% Thr 0.3000 | CS 7
+=== CPU: edge cases ===
+[PASS] SRTF idle CPU  ->  Idle [0-3], P1 [3-5], Idle [5-8], P2 [8-9] | TAT 1.50 WT 0.00 RT 0.00 | Util 33.33% Thr 0.2222 | CS 1
+[PASS] SJF idle CPU  ->  Idle [0-3], P1 [3-5], Idle [5-8], P2 [8-9] | TAT 1.50 WT 0.00 RT 0.00 | Util 33.33% Thr 0.2222 | CS 1
+[PASS] SJF simultaneous arrival tie -> lower PID  ->  P1 [0-3], P2 [3-6] | TAT 4.50 WT 1.50 RT 1.50 | Util 100.00% Thr 0.3333 | CS 1
+[PASS] SRTF simultaneous arrival tie -> lower PID  ->  P1 [0-3], P2 [3-6] | TAT 4.50 WT 1.50 RT 1.50 | Util 100.00% Thr 0.3333 | CS 1
+[PASS] SRTF single process  ->  P1 [0-5] | TAT 5.00 WT 0.00 RT 0.00 | Util 100.00% Thr 0.2000 | CS 0
+[PASS] SRTF no preempt on equal remaining  ->  P1 [0-3], P2 [3-5] | TAT 3.50 WT 1.00 RT 1.00 | Util 100.00% Thr 0.4000 | CS 1
+=== CPU: performance tests used in doc 2.1.6 ===
+[PASS] Test 1 SJF  ->  TAT 10.33 WT 7.00 RT 7.00 CS 5
+[PASS] Test 2 SRTF  ->  TAT 13.00 WT 7.00 RT 7.00 CS 3
+[PASS] Test 2 SJF  ->  TAT 13.00 WT 7.00 RT 7.00 CS 3
+[PASS] Test 3 SRTF  ->  TAT 5.00 WT 1.80 RT 0.60 CS 5
+[PASS] Test 3 SJF  ->  TAT 10.60 WT 7.40 RT 7.40 CS 4
+=== CPU: 10+ processes ===
+[PASS] SJF runs 12 processes
+[PASS] SRTF runs 12 processes
+=== Disk: sample data ===
+[PASS] SSTF sample (doc 2.3.4)  ->  53 -> 41 -> 14 -> 98 -> 122 -> 124 -> 183 | total 208 | avg 34.67
+[PASS] SCAN sample (toward lower)  ->  53 -> 37 -> 14 -> 0 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 | total 236 | avg 29.50
+=== Disk: edge cases ===
+[PASS] SSTF tie -> lower cylinder  ->  50 -> 40 -> 60 | total 30 | avg 15.00
+[PASS] SSTF duplicates served together  ->  50 -> 60 -> 60 -> 10 | total 60 | avg 20.00
+[PASS] SSTF head equals a request  ->  50 -> 50 -> 80 | total 30 | avg 15.00
+[PASS] SCAN head at boundary 0 moving down  ->  0 -> 10 -> 20 | total 20 | avg 10.00
+[PASS] SCAN no requests ahead (moving up)  ->  150 -> 199 -> 20 -> 10 | total 238 | avg 119.00
+[PASS] SCAN duplicates and head-equal request  ->  50 -> 50 -> 50 -> 70 -> 199 | total 149 | avg 49.67
+=== Disk: 20+ requests and validation ===
+[PASS] SSTF runs 22 requests
+[PASS] SCAN runs 22 requests
+[PASS] Request out of range is rejected  ->  "Request 250 is out of range (0 to 199)."
+[PASS] Head out of range is rejected  ->  "Head position must be between 0 and 199."
+[PASS] Empty request queue is rejected  ->  "Enter at least one request."
+[PASS] Disk size 0 is rejected  ->  "Disk size must be greater than 0."
+
+PASSED: 29   FAILED: 0
